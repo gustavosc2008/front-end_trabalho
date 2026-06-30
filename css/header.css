@@ -1,0 +1,206 @@
+.header {
+    background-color: var(--surface);
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--border);
+
+    box-shadow: var(--md-elevation-2);
+}
+
+.logo-mark {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.4rem;
+
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.logo img {
+    height: 40px;
+    border-radius: var(--radius);
+}
+
+.header h1 {
+    color: var(--text);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    line-height: 1.2;
+}
+
+.logo-sub {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.2;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.header-badge {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+
+    font-size: 0.78rem;
+    font-weight: 500;
+
+    padding: 6px 14px;
+    border-radius: var(--md-radius-pill);
+
+    white-space: nowrap;
+}
+
+.voltar {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    border: 1px solid var(--border);
+    border-radius: var(--md-radius-pill);
+    padding: 8px 16px;
+
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.voltar:hover {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+}
+
+.menu-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--md-radius-pill);
+
+    width: 44px;
+    height: 44px;
+
+    color: var(--text);
+    font-size: 1.3rem;
+
+    cursor: pointer;
+    transition: background var(--transition), transform 0.15s, border-color var(--transition);
+}
+
+.menu-btn:hover {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+}
+
+.menu-btn:active {
+    transform: scale(0.93);
+}
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    right: -300px;
+
+    width: 300px;
+    height: 100vh;
+
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+
+    box-shadow: var(--md-elevation-3);
+
+    transition: right 0.3s cubic-bezier(0.2, 0, 0, 1);
+
+    z-index: 999;
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-top: 70px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar li {
+    border-bottom: none;
+}
+
+.sidebar a {
+    display: block;
+
+    padding: 14px 20px;
+
+    text-decoration: none;
+
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+
+    border-radius: var(--radius);
+
+    transition: background var(--transition), color var(--transition);
+}
+
+.sidebar a:hover {
+    background: var(--accent-glow);
+    color: var(--accent);
+}
+
+.sidebar a.active {
+    background: var(--accent-glow);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.close-btn {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 16px 20px;
+
+    font-size: 26px;
+    font-weight: 300;
+
+    cursor: pointer;
+
+    color: var(--muted);
+
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    color: var(--perigo);
+    transform: scale(1.1);
+}
+/* Badge de contagem de alertas no menu lateral */
+.nav-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--perigo);
+    color: #fff;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: none;
+    place-items: center;
+    flex-shrink: 0;
+}

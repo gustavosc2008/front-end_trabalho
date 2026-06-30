@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de EPIs - Vencimentos</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/table.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/ficha-tecnica.css">
+    <link rel="stylesheet" href="css/alertas.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo-mark">🦺</div>
+        <div>
+            <h1>Vencimentos</h1>
+            <div class="logo-sub">Alertas de Validade</div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <span class="header-badge" id="headerDate"></span>
+        <a class="voltar" href="index.html">Voltar</a>
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </header>
+
+    <!-- MENU LATERAL -->
+
+    <nav class="sidebar" id="sidebar">
+
+        <div class="close-btn" id="closeBtn">
+        &times;
+        </div>
+
+        <ul>
+            <li><a href="index.html">🏠 Dashboard</a></li>
+            <li><a href="funcionarios.html">👷 Funcionários</a></li>
+            <li><a href="epis.html">🦺 EPIs</a></li>
+            <li><a href="entregas.html">📋 Entregas</a></li>
+            <li>
+                <a href="vencimentos.html" class="active" style="display:flex; align-items:center; gap:8px;">
+                    ⚠️ Vencimentos
+                    <span class="nav-badge" id="alertBadge">0</span>
+                </a>
+            </li>
+            <li><a href="relatorios.html">📊 Relatórios</a></li>
+            <li><a href="configuracoes.html">⚙️ Configurações</a></li>
+            <li><a href="login.html">🚪 Sair</a></li>
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <div class="page-header">
+            <div class="page-title">Alertas de Validade</div>
+            <div class="page-sub">EPIs que requerem ação imediata ou atenção</div>
+        </div>
+
+        <div id="alertasContainer">
+            <!-- Preenchido dinamicamente via js/dados.js + js/alertas.js -->
+        </div>
+
+    </main>
+
+    <script src="js/dados.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/alertas.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,229 @@
+/* ============================================
+   FICHA TÉCNICA DO FUNCIONÁRIO
+   (usa as variáveis globais definidas em style.css)
+   ============================================ */
+
+#mainPanel {
+  padding: 28px 0 48px;
+}
+
+/* barra de perfil */
+.perfil-strip {
+  display: flex; align-items: center; gap: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 28px;
+  margin-bottom: 28px;
+  animation: fadeSlide .4s ease both;
+}
+.perfil-avatar-lg {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 800;
+  flex-shrink: 0;
+}
+.perfil-info .perfil-name { font-size: 20px; font-weight: 700; }
+.perfil-info .perfil-role { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.perfil-info .perfil-meta { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.meta-tag {
+  font-size: 11px; font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.perfil-strip .summary { margin-left: auto; display: flex; gap: 12px; }
+.summary-pill {
+  text-align: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  min-width: 70px;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+  user-select: none;
+}
+.summary-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.summary-pill .pill-num { font-size: 22px; font-weight: 800; }
+.summary-pill .pill-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+.pill-ok     .pill-num { color: var(--ok); }
+.pill-aviso   .pill-num { color: var(--aviso); }
+.pill-perigo .pill-num { color: var(--perigo); }
+
+.pill-ok.active     { background: var(--ok-bg);     border-color: var(--ok-border); }
+.pill-aviso.active   { background: var(--aviso-bg);   border-color: var(--aviso-border); }
+.pill-perigo.active { background: var(--perigo-bg); border-color: var(--perigo-border); }
+
+/* mensagem para quando o filtro selecionado não tem nenhum EPI */
+.epi-vazio {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* barra de filtros */
+.filter-bar {
+  display: flex; gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  font-size: 12px; font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--text); }
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filter-btn.active.f-ok     { background: var(--ok);     border-color: var(--ok); }
+.filter-btn.active.f-aviso   { background: var(--aviso);   border-color: var(--aviso); }
+.filter-btn.active.f-perigo { background: var(--perigo); border-color: var(--perigo); }
+
+/* rótulo de seção */
+.section-label {
+  font-size: 11px; font-weight: 700;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* grid de EPIs */
+.epi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* cards de EPI */
+.epi-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: fadeSlide .35s ease both;
+  position: relative;
+}
+.epi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+
+.epi-card.ok     { border-color: var(--ok-border); }
+.epi-card.aviso   { border-color: var(--aviso-border); }
+.epi-card.perigo { border-color: var(--perigo-border); }
+
+.epi-card.ok:hover     { box-shadow: 0 12px 40px rgba(34,197,94,.15); }
+.epi-card.aviso:hover   { box-shadow: 0 12px 40px rgba(245,158,11,.15); }
+.epi-card.perigo:hover { box-shadow: 0 12px 40px rgba(239,68,68,.15); }
+
+.epi-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+}
+.epi-card.ok::before     { background: var(--ok); }
+.epi-card.aviso::before   { background: var(--aviso); }
+.epi-card.perigo::before { background: var(--perigo); }
+
+.epi-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 18px 20px 14px;
+}
+.epi-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.ok   .epi-icon { background: var(--ok-bg); }
+.aviso .epi-icon { background: var(--aviso-bg); }
+.perigo .epi-icon { background: var(--perigo-bg); }
+
+.epi-title-block { flex: 1; padding: 0 14px; }
+.epi-name  { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.epi-brand { font-size: 12px; color: var(--muted); }
+
+.status-badge {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px; flex-shrink: 0;
+}
+.status-badge .dot { width: 6px; height: 6px; border-radius: 50%; }
+.ok .status-badge     { background: var(--ok-bg);     color: var(--ok);     border: 1px solid var(--ok-border); }
+.aviso .status-badge   { background: var(--aviso-bg);   color: var(--aviso);   border: 1px solid var(--aviso-border); }
+.perigo .status-badge { background: var(--perigo-bg); color: var(--perigo); border: 1px solid var(--perigo-border); }
+.ok .status-badge .dot     { background: var(--ok); }
+.aviso .status-badge .dot   { background: var(--aviso); }
+.perigo .status-badge .dot { background: var(--perigo); }
+
+.epi-body {
+  padding: 0 20px 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+}
+.field .label {
+  font-size: 10px; font-weight: 600;
+  color: var(--muted); text-transform: uppercase; letter-spacing: .7px;
+  margin-bottom: 3px;
+}
+.field .value {
+  font-size: 12px; font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+}
+.field.full { grid-column: 1 / -1; }
+
+.epi-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: rgba(255,255,255,.02);
+}
+.expiry-bar-wrap { flex: 1; margin-right: 14px; }
+.expiry-label { font-size: 10px; color: var(--muted); margin-bottom: 5px; }
+.expiry-bar { height: 5px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.expiry-fill { height: 100%; border-radius: 4px; transition: width .8s cubic-bezier(.4,0,.2,1); }
+.ok .expiry-fill     { background: var(--ok); }
+.aviso .expiry-fill   { background: linear-gradient(90deg, var(--aviso), #fbbf24); }
+.perigo .expiry-fill { background: linear-gradient(90deg, var(--perigo), #f87171); }
+
+.days-left {
+  font-size: 12px; font-weight: 700;
+  font-family: 'JetBrains Mono', monospace; flex-shrink: 0;
+}
+.ok .days-left     { color: var(--ok); }
+.aviso .days-left   { color: var(--aviso); }
+.perigo .days-left { color: var(--perigo); }
+
+/* animações */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.epi-card:nth-child(1) { animation-delay: .04s; }
+.epi-card:nth-child(2) { animation-delay: .08s; }
+.epi-card:nth-child(3) { animation-delay: .12s; }
+.epi-card:nth-child(4) { animation-delay: .16s; }
+.epi-card:nth-child(5) { animation-delay: .20s; }
+.epi-card:nth-child(6) { animation-delay: .24s; }
+.epi-card:nth-child(7) { animation-delay: .28s; }
+
+@media (max-width: 640px) {
+  .perfil-strip { flex-wrap: wrap; }
+  .perfil-strip .summary { margin-left: 0; width: 100%; justify-content: flex-start; }
+  .epi-grid { grid-template-columns: 1fr; }
+}

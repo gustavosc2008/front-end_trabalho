@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de EPIs - Login</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <div class="login-card">
+
+            <img src="img/Logo.png" alt="Logo Gestão EPI" class="logo-login">
+            <h1>Gestão de EPIs</h1>
+            <p class="subtitulo">Acesse o painel com sua conta</p>
+
+            <!-- FORMULÁRIO DE LOGIN -->
+            <form class="login-form" id="formLogin">
+
+                <div class="mensagem erro" id="msgErro">
+                    E-mail ou senha incorretos.
+                </div>
+
+                <div class="mensagem sucesso" id="msgSucesso">
+                    Login realizado! Redirecionando...
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-entrar">Entrar</button>
+
+
+
+                <div class="credenciais-teste">
+                    <strong>Acesso de teste:</strong><br>
+                    E-mail: teste@gestaoepi.com<br>
+                    Senha: 123456
+                </div>
+
+            </form>
+
+            <a class="link-esqueci" id="linkEsqueci">Esqueci minha senha</a>
+
+            <!-- PAINEL DE RESET PROVISÓRIO -->
+            <div class="reset-painel" id="resetPainel">
+
+                <button type="button" class="voltar-login" id="voltarLogin">&larr; Voltar para o login</button>
+
+                <div class="mensagem sucesso" id="msgReset">
+                    Link de redefinição enviado (simulação).
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="emailReset">E-mail cadastrado</label>
+                    <input type="email" id="emailReset" placeholder="seu@email.com">
+                </div>
+
+                <button type="button" class="btn-entrar" id="btnReset">Enviar link de redefinição</button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        // =========================
+        // LOGIN PROVISÓRIO (TESTE)
+        // =========================
+        const EMAIL_TESTE = "teste@gestaoepi.com";
+        const SENHA_TESTE = "123456";
+
+        const formLogin = document.getElementById("formLogin");
+        const msgErro = document.getElementById("msgErro");
+        const msgSucesso = document.getElementById("msgSucesso");
+
+        formLogin.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const senha = document.getElementById("senha").value.trim();
+
+            msgErro.classList.remove("visivel");
+            msgSucesso.classList.remove("visivel");
+
+            if (email === EMAIL_TESTE && senha === SENHA_TESTE) {
+                msgSucesso.classList.add("visivel");
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 900);
+            } else {
+                msgErro.classList.add("visivel");
+            }
+        });
+
+        // =========================
+        // RESET DE SENHA PROVISÓRIO
+        // =========================
+        const linkEsqueci = document.getElementById("linkEsqueci");
+        const voltarLogin = document.getElementById("voltarLogin");
+        const resetPainel = document.getElementById("resetPainel");
+        const btnReset = document.getElementById("btnReset");
+        const msgReset = document.getElementById("msgReset");
+
+        linkEsqueci.addEventListener("click", function () {
+            formLogin.style.display = "none";
+            linkEsqueci.style.display = "none";
+            resetPainel.classList.add("visivel");
+        });
+
+        voltarLogin.addEventListener("click", function () {
+            resetPainel.classList.remove("visivel");
+            msgReset.classList.remove("visivel");
+            formLogin.style.display = "flex";
+            linkEsqueci.style.display = "inline-block";
+        });
+
+        btnReset.addEventListener("click", function () {
+            const emailReset = document.getElementById("emailReset").value.trim();
+            if (emailReset) {
+                msgReset.classList.add("visivel");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

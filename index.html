@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de EPIs</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/table.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo-mark">🦺</div>
+        <div>
+            <h1>Bem Vindo ao Painel</h1>
+            <div class="logo-sub">Painel de Controle</div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <span class="header-badge" id="headerDate"></span>
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </header>
+
+    <!-- MENU LATERAL -->
+
+    <nav class="sidebar" id="sidebar">
+
+        <div class="close-btn" id="closeBtn">
+        &times;
+        </div>
+
+        <ul>
+            <li><a href="index.html" class="active">🏠 Dashboard</a></li>
+            <li><a href="funcionarios.html">👷 Funcionários</a></li>
+            <li><a href="epis.html">🦺 EPIs</a></li>
+            <li><a href="entregas.html">📋 Entregas</a></li>
+            <li>
+                <a href="vencimentos.html" style="display:flex; align-items:center; gap:8px;">
+                    ⚠️ Vencimentos
+                    <span class="nav-badge" id="alertBadge">0</span>
+                </a>
+            </li>
+            <li><a href="relatorios.html">📊 Relatórios</a></li>
+            <li><a href="configuracoes.html">⚙️ Configurações</a></li>
+            <li><a href="login.html">🚪 Sair</a></li>
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <section class="descricao">
+            <p>
+                Controlar a entrega de EPIs - Manter o histórico por funcionário - gerar alertas de vencimento
+            </p>
+        </section>
+
+        <section class="filtros">
+
+            <div class="campo">
+                <label for="setor">Setor:</label>
+                <select id="setor">
+                    <option>Todos</option>
+                    <option>Produção</option>
+                    <option>Manutenção</option>
+                    <option>Almoxarifado</option>
+                    <option>Qualidade</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="status">Status:</label>
+                <select id="status">
+                    <option>Todos</option>
+                    <option>Entregue</option>
+                    <option>Próximo do Vencimento</option>
+                    <option>Vencido</option>
+                </select>
+            </div>
+
+            <div class="campo busca">
+                <input
+                type="text"
+                id="buscaFuncionario"
+                placeholder="Buscar Funcionário">
+            </div>
+
+        </section>
+
+        <!-- CARDS -->
+
+        <section class="cards">
+
+            <div class="card entregues">
+                <h3>EPIs Entregues</h3>
+                <p class="numero">152</p>
+            </div>
+
+            <div class="card vencimento">
+                <h3>Próximo do Vencimento</h3>
+                <p class="numero">8</p>
+            </div>
+
+            <div class="card vencidos">
+                <h3>EPIs Vencidos</h3>
+                <p class="numero">12</p>
+            </div>
+
+        </section>
+
+        <!-- GRÁFICOS -->
+
+        <section class="graficos">
+
+            <div class="grafico-box">
+                <h3>Status dos EPIs</h3>
+                <canvas id="graficoPizza"></canvas>
+            </div>
+
+            <div class="grafico-box">
+                <h3>EPIs por Setor</h3>
+                <canvas id="graficoBarras"></canvas>
+            </div>
+
+        </section>
+
+        <!-- TABELA -->
+
+        <section class="tabela-funcionarios">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Funcionário</th>
+                <th>Setor</th>
+                <th>Contato</th>
+                <th>Turno</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="corpoTabelaFuncionarios">
+            <!-- Preenchido dinamicamente via js/dados.js + js/script.js -->
+        </tbody>
+
+    </table>
+
+</section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dados.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

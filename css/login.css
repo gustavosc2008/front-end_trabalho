@@ -1,0 +1,181 @@
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 24px;
+    background: var(--md-surface-container);
+}
+
+.login-card {
+    background: var(--md-surface);
+    border-radius: var(--md-radius-lg);
+    box-shadow: var(--md-elevation-2);
+    border: 1px solid var(--md-outline-variant);
+
+    width: 100%;
+    max-width: 380px;
+    padding: 40px 32px;
+
+    text-align: center;
+}
+
+.login-card .logo-login {
+    height: 56px;
+    margin-bottom: 16px;
+    border-radius: var(--md-radius-sm);
+}
+
+.login-card h1 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--md-on-surface);
+    margin-bottom: 4px;
+}
+
+.login-card .subtitulo {
+    font-size: 0.85rem;
+    color: var(--md-on-surface-variant);
+    margin-bottom: 28px;
+}
+
+.login-form {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-form .campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.login-form label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--md-on-surface-variant);
+}
+
+.login-form input {
+    padding: 12px 16px;
+    border: 1px solid var(--md-outline);
+    border-radius: var(--md-radius-sm);
+    background: var(--md-surface-container);
+    color: var(--md-on-surface);
+    font-family: inherit;
+    font-size: 0.95rem;
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: var(--md-primary);
+    box-shadow: 0 0 0 3px var(--md-primary-container);
+}
+
+.btn-entrar {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    border: none;
+    border-radius: var(--md-radius-pill);
+    padding: 13px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 6px;
+}
+
+.btn-entrar:hover {
+    background: var(--md-primary-dark);
+}
+
+.btn-entrar:active {
+    transform: scale(0.98);
+}
+
+.link-esqueci {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 0.85rem;
+    color: var(--md-primary);
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.link-esqueci:hover {
+    text-decoration: underline;
+}
+
+.mensagem {
+    border-radius: var(--md-radius-sm);
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: left;
+    display: none;
+}
+
+.mensagem.erro {
+    background: var(--md-error-container);
+    color: var(--md-error);
+}
+
+.mensagem.sucesso {
+    background: var(--md-success-container);
+    color: var(--md-success);
+}
+
+.mensagem.visivel {
+    display: block;
+}
+
+.credenciais-teste {
+    margin-top: 20px;
+    padding: 12px 14px;
+    background: var(--md-surface-container);
+    border: 1px dashed var(--md-outline);
+    border-radius: var(--md-radius-sm);
+    font-size: 0.78rem;
+    color: var(--md-on-surface-variant);
+    text-align: left;
+}
+
+.credenciais-teste strong {
+    color: var(--md-on-surface);
+}
+
+/* Painel de reset provisório */
+.reset-painel {
+    display: none;
+    text-align: left;
+    margin-top: 4px;
+}
+
+.reset-painel.visivel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.voltar-login {
+    background: none;
+    border: none;
+    color: var(--md-on-surface-variant);
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    margin-bottom: 4px;
+    font-family: inherit;
+}
+
+.voltar-login:hover {
+    color: var(--md-primary);
+}

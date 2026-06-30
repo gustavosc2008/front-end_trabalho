@@ -1,0 +1,77 @@
+.tabela-funcionarios {
+    margin-bottom: 40px;
+    background: var(--md-surface);
+    border-radius: var(--md-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--md-elevation-1);
+    border: 1px solid var(--md-outline-variant);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+thead {
+    background: var(--md-surface-container-high);
+}
+
+th {
+    padding: 16px 18px;
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--md-on-surface-variant);
+}
+
+td {
+    padding: 16px 18px;
+    border-top: 1px solid var(--md-outline-variant);
+    font-size: 0.92rem;
+}
+
+tr.funcionario {
+    transition: background 0.15s;
+}
+
+tr.funcionario:hover {
+    background: var(--md-surface-container);
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: var(--md-radius-pill);
+    font-weight: 500;
+    font-size: 0.82rem;
+}
+
+.alerta {
+    color: var(--md-warning);
+    background: var(--md-warning-container);
+}
+
+.valido {
+    color: var(--md-success);
+    background: var(--md-success-container);
+}
+
+.vencido {
+    color: var(--md-error);
+    background: var(--md-error-container);
+}
+
+.link-funcionario {
+    color: var(--md-on-surface);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.link-funcionario:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}

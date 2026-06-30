@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de EPIs - EPIs</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/table.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="logo-mark">🦺</div>
+        <div>
+            <h1>EPIs</h1>
+            <div class="logo-sub">Equipamentos de Proteção</div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <span class="header-badge" id="headerDate"></span>
+        <a class="voltar" href="index.html">Voltar</a>
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </header>
+
+    <!-- MENU LATERAL -->
+
+    <nav class="sidebar" id="sidebar">
+
+        <div class="close-btn" id="closeBtn">
+        &times;
+        </div>
+
+        <ul>
+            <li><a href="index.html">🏠 Dashboard</a></li>
+            <li><a href="funcionarios.html">👷 Funcionários</a></li>
+            <li><a href="epis.html" class="active">🦺 EPIs</a></li>
+            <li><a href="entregas.html">📋 Entregas</a></li>
+            <li>
+                <a href="vencimentos.html" style="display:flex; align-items:center; gap:8px;">
+                    ⚠️ Vencimentos
+                    <span class="nav-badge" id="alertBadge">0</span>
+                </a>
+            </li>
+            <li><a href="relatorios.html">📊 Relatórios</a></li>
+            <li><a href="configuracoes.html">⚙️ Configurações</a></li>
+            <li><a href="login.html">🚪 Sair</a></li>
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <section class="pagina-vazia">
+            <div class="icone">🦺</div>
+            <h2>EPIs</h2>
+            <p>Cadastro e controle de EPIs em construção.</p>
+        </section>
+
+    </main>
+
+    <script src="js/dados.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

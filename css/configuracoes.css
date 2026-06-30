@@ -1,0 +1,265 @@
+/* ============================================
+   PÁGINA DE CONFIGURAÇÕES
+   (usa as variáveis globais definidas em style.css)
+   ============================================ */
+
+.cfg-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+    margin-top: 28px;
+    align-items: start;
+}
+
+.cfg-card {
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius-lg);
+    box-shadow: var(--md-elevation-1);
+    padding: 24px 26px;
+    margin-bottom: 24px;
+}
+
+.cfg-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--md-on-surface);
+    margin-bottom: 4px;
+}
+
+.cfg-card .cfg-desc {
+    font-size: 0.82rem;
+    color: var(--md-on-surface-variant);
+    margin-bottom: 20px;
+}
+
+.cfg-campo {
+    margin-bottom: 18px;
+}
+
+.cfg-campo:last-child {
+    margin-bottom: 0;
+}
+
+.cfg-campo label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--md-on-surface-variant);
+    margin-bottom: 8px;
+}
+
+.cfg-campo input[type="text"],
+.cfg-campo input[type="email"],
+.cfg-campo input[type="number"] {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.cfg-campo input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.cfg-campo .cfg-hint {
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: var(--md-on-surface-variant);
+}
+
+.cfg-linha {
+    display: flex;
+    gap: 16px;
+}
+
+.cfg-linha .cfg-campo {
+    flex: 1;
+}
+
+/* linha com switch (toggle) */
+.cfg-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cfg-switch-row .cfg-switch-label {
+    font-size: 0.92rem;
+    color: var(--md-on-surface);
+    font-weight: 500;
+}
+
+.cfg-switch-row .cfg-switch-sub {
+    font-size: 0.78rem;
+    color: var(--md-on-surface-variant);
+    margin-top: 2px;
+}
+
+.cfg-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.cfg-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.cfg-switch .cfg-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: var(--transition);
+}
+
+.cfg-switch .cfg-slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background: var(--muted);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.cfg-switch input:checked + .cfg-slider {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+}
+
+.cfg-switch input:checked + .cfg-slider::before {
+    transform: translateX(20px);
+    background: var(--accent);
+}
+
+/* estatísticas do sistema */
+.cfg-stat-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cfg-stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.cfg-stat-item .cfg-stat-label {
+    font-size: 0.82rem;
+    color: var(--md-on-surface-variant);
+}
+
+.cfg-stat-item .cfg-stat-valor {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.cfg-acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.cfg-btn {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: var(--md-radius-pill);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background var(--transition), border-color var(--transition), transform 0.15s;
+}
+
+.cfg-btn:active {
+    transform: scale(0.97);
+}
+
+.cfg-btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.cfg-btn-primary:hover {
+    background: var(--md-primary-dark);
+}
+
+.cfg-btn-secundario {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.cfg-btn-secundario:hover {
+    border-color: var(--perigo);
+    color: var(--perigo);
+}
+
+/* toast de confirmação */
+.cfg-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 16px);
+
+    background: var(--surface-2);
+    border: 1px solid var(--ok-border);
+    color: var(--ok);
+
+    padding: 12px 22px;
+    border-radius: var(--md-radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    box-shadow: var(--md-elevation-3);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 1200;
+}
+
+.cfg-toast.visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (max-width: 900px) {
+    .cfg-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .cfg-linha {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .cfg-card {
+        padding: 20px;
+    }
+}
